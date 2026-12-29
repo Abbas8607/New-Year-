@@ -1,19 +1,27 @@
 # A lantern for 2027
 
-A free, interactive New Year greeting. Fill in a friend's name, wishes, promises, photos and a note, then send them a link. They light a lantern, watch 3, 2, 1 turn into 2027, launch rockets, pull in kites, open photos and clink two glasses of chai.
+A free, interactive New Year surprise. Fill in a friend's name, wishes, promises, photos and a note, then send them a link.
 
-Plain HTML, CSS and JavaScript. No server, no account, no cost.
+What they play through:
+
+1. Open a sealed letter
+2. Hold a lantern until it lights
+3. Count down 5, 4, 3, 2, 1 to 2027, then fill the sky with fireworks
+4. Fire your wishes from a slingshot
+5. Win your promises in a sunrise kite fight
+6. Scratch gold foil off your photos
+7. Brew two coffees and clink the cups
+8. See their name in fireworks, with your note
+
+Everything is in one file, `index.html`. No server, no account, no cost. The music is played live by the browser, so there are no audio files.
 
 ## Put it online
 
-1. Create a **public** repository on GitHub.
-2. Choose **Add file > Upload files** and upload `index.html`, `style.css`, `script.js` and this `README.md`.
-3. Open **Settings > Pages**. Under **Branch**, choose `main` and `/ (root)`, then **Save**.
-4. After a minute or two your site is at `https://YOUR-USERNAME.github.io/YOUR-REPO/`.
+1. Create a **public** repository on GitHub and upload `index.html`.
+2. Open **Settings > Pages**. Under **Branch**, choose `main` and `/ (root)`, then **Save**.
+3. After a minute or two your site is at `https://YOUR-USERNAME.github.io/YOUR-REPO/`.
 
 ## Send one to a friend
-
-Open your site and follow the steps.
 
 - **Without photos:** copy the link and send it. Everything is inside the link.
 - **With photos:** download the gift file, upload it to this repository next to `index.html`, wait about a minute, then send the link.
@@ -22,9 +30,12 @@ Files in a public repository can be seen by anyone, including photos in gift fil
 
 ## Change things
 
-| To change | Edit |
+All of these are in `index.html`. Use search to find them.
+
+| To change | Search for |
 | --- | --- |
-| Suggested wishes and promises | `WISHES` and `PROMISES` at the top of `script.js` |
-| The year | `YEAR` in `script.js`, and the words "2027" in `index.html` |
-| Colours and fonts | `:root` at the top of `style.css` |
-| The tune | `TUNE` in `script.js` |
+| Suggested wishes and promises | `WORDS YOU CAN CHANGE` |
+| Colours of each scene | `Worlds:` |
+| Music speed | `BPM` |
+| The tune | `HOOK` |
+| Which instruments play in each scene | `PARTS` |
