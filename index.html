@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A lantern for 2027</title>
+  <meta name="description" content="Someone lit a New Year lantern for you. Open it.">
+  <meta property="og:title" content="A New Year lantern is waiting for you">
+  <meta property="og:description" content="Tap to light it and see what's inside.">
+  <meta name="theme-color" content="#0b1538">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏮</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Yatra+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Night sky: stars, lanterns and fireworks are drawn here -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <!-- Rooftops -->
+  <svg class="roofs" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="paperLit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4722b"/><stop offset=".55" stop-color="#ffab40"/><stop offset="1" stop-color="#ffe89a"/></linearGradient>
+      <radialGradient id="halo"><stop offset="0" stop-color="#ffb53e"/><stop offset="1" stop-color="#ffb53e" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path class="roofs-back" d="M0 260V150h70v-30h90v44h60v-70h110v52h70v-24h44v-26h60v40h70v-52h96v38h58v26h64v-60h100v44h70v-24h96v52h72v-30h70v140z"/>
+    <g class="roofs-back">
+      <rect x="452" y="72" width="34" height="26" rx="4"/><path d="M456 98v14M482 98v14" stroke="currentColor" stroke-width="4"/>
+      <path d="M690 84V48m-16 6h32m-26 10h20" stroke="currentColor" stroke-width="3" fill="none"/>
+    </g>
+    <g class="roofs-back-windows">
+      <rect x="250" y="120" width="12" height="16"/><rect x="286" y="120" width="12" height="16"/>
+      <rect x="470" y="134" width="12" height="16"/><rect x="600" y="112" width="12" height="16"/>
+      <rect x="628" y="112" width="12" height="16"/><rect x="800" y="136" width="12" height="16"/>
+      <rect x="868" y="118" width="12" height="16"/><rect x="1060" y="146" width="12" height="16"/>
+    </g>
+    <path class="roofs-front" d="M0 260v-62h130v-26h84v26h96v-14h120v-34h64v34h150v14h90v-40h78v40h120v-20h118v20h150v62z"/>
+    <g class="roofs-front">
+      <rect x="764" y="122" width="44" height="32" rx="5"/><path d="M770 154v10M802 154v10" stroke="currentColor" stroke-width="5"/>
+      <path d="M440 152V104m-20 8h40m-32 12h24" stroke="currentColor" stroke-width="4" fill="none"/>
+      <path d="M514 184V150M636 184V150" stroke="currentColor" stroke-width="4"/>
+    </g>
+    <path d="M514 153q61 16 122 0" stroke="#33478c" stroke-width="2" fill="none"/>
+    <path d="M530 157h16v20h-16zM556 160h22v14h-22zM590 160h14v24h-14z" fill="#2a3c7c"/>
+    <g class="roofs-front-windows">
+      <rect x="452" y="166" width="16" height="20"/><rect x="340" y="206" width="14" height="18"/>
+      <rect x="560" y="212" width="14" height="18"/><rect x="590" y="212" width="14" height="18"/>
+      <rect x="752" y="178" width="16" height="20"/><rect x="930" y="204" width="14" height="18"/>
+    </g>
+  </svg>
+
+  <!-- ============ MAKER: fill in the details ============ -->
+  <main id="maker" hidden>
+    <header class="bar">
+      <button type="button" class="link-btn" id="stepBack">Back</button>
+      <ol class="lamps" id="lamps" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+      <span id="stepCount" class="step-count">1 of 4</span>
+    </header>
+
+    <p id="notice" class="notice" role="alert" hidden></p>
+
+    <form id="form" novalidate autocomplete="off">
+      <section class="step" data-step="1">
+        <div class="mini-lantern" id="miniLantern"></div>
+        <h1>Who is this lantern for?</h1>
+        <label for="to">Their name</label>
+        <input id="to" maxlength="24" placeholder="The name you call them by">
+        <label for="from">Your name</label>
+        <input id="from" maxlength="24" placeholder="So they know it's you">
+        <button type="submit" class="btn">Write your wishes</button>
+      </section>
+
+      <section class="step" data-step="2" hidden>
+        <h1>What do you wish for <span class="to-name"></span>?</h1>
+        <p class="hint">Each wish goes up in a rocket. Edit the words, or swap for another.</p>
+        <div id="wishFields"></div>
+        <button type="submit" class="btn">Make your promises</button>
+      </section>
+
+      <section class="step" data-step="3" hidden>
+        <h1>What will you promise <span class="to-name"></span>?</h1>
+        <p class="hint">Each promise is tied to a kite. Pick ones you'll really keep.</p>
+        <div id="promiseFields"></div>
+        <button type="submit" class="btn">Add photos and a note</button>
+      </section>
+
+      <section class="step" data-step="4" hidden>
+        <h1>Anything more to put inside?</h1>
+        <p class="hint">Both of these are optional.</p>
+        <span class="label" id="photoLabel">Up to 3 photos of you two</span>
+        <div class="photo-row" id="photoRow" role="group" aria-labelledby="photoLabel"></div>
+        <input type="file" id="photoInput" accept="image/*" multiple hidden>
+        <p id="photoMsg" class="hint small" role="status"></p>
+        <label for="note">A note in your own words</label>
+        <textarea id="note" rows="4" maxlength="400" placeholder="Remember when we…"></textarea>
+        <button type="submit" class="btn">Finish the lantern</button>
+      </section>
+
+      <section class="step" data-step="5" hidden>
+        <h1><span class="to-name"></span>'s lantern is ready</h1>
+        <button type="button" class="btn" id="previewBtn">Watch it first</button>
+
+        <div id="photoSteps" class="share-steps" hidden>
+          <p>Your photos can't fit inside a link, so they travel in a small file.</p>
+          <ol>
+            <li>
+              <button type="button" class="btn quiet" id="downloadBtn">Download the gift file</button>
+            </li>
+            <li>Upload <strong id="giftFile"></strong> to your GitHub repository, next to index.html. Wait about a minute.</li>
+            <li>Send the link below.</li>
+          </ol>
+          <p class="small">A public repository is visible to everyone, so only use photos you're both happy to share.</p>
+        </div>
+
+        <label for="link">Link to send</label>
+        <input id="link" readonly>
+        <div class="btn-pair">
+          <button type="button" class="btn quiet" id="copyBtn">Copy link</button>
+          <a class="btn quiet" id="waBtn" target="_blank" rel="noopener">Send on WhatsApp</a>
+        </div>
+        <p id="shareMsg" class="hint small" role="status"></p>
+        <button type="button" class="link-btn" id="noPhotosBtn" hidden>Send without photos instead</button>
+      </section>
+    </form>
+  </main>
+
+  <!-- ============ STORY: what your friend sees ============ -->
+  <main id="story" hidden>
+    <div class="story-bar">
+      <button type="button" class="link-btn" id="exitPreview" hidden>Back to editing</button>
+      <button type="button" class="link-btn" id="muteBtn" aria-pressed="false">Sound on</button>
+    </div>
+
+    <section class="scene" data-scene="cover" hidden>
+      <h1 id="coverTitle"></h1>
+      <button type="button" id="bigLantern" class="big-lantern"></button>
+      <p class="cue" id="coverCue">Tap the lantern to light it</p>
+    </section>
+
+    <section class="scene" data-scene="midnight" hidden>
+      <div class="swarm-space" aria-hidden="true"></div>
+      <div id="greeting" class="greeting" hidden>
+        <p>Happy New Year,</p>
+        <h1 id="greetName"></h1>
+      </div>
+      <button type="button" class="btn next" data-next hidden></button>
+    </section>
+
+    <section class="scene" data-scene="wishes" hidden>
+      <h1>My wishes for your 2027</h1>
+      <ol id="wishList" class="wish-list" aria-live="polite"></ol>
+      <p class="cue">Tap a rocket to launch it</p>
+      <div id="rockets" class="rockets"></div>
+      <button type="button" class="btn next" data-next hidden></button>
+    </section>
+
+    <section class="scene" data-scene="promises" hidden>
+      <h1>What I promise you</h1>
+      <div id="kites" class="kites"></div>
+      <p class="cue">Tap a kite to pull it in</p>
+      <button type="button" class="btn next" data-next hidden></button>
+    </section>
+
+    <section class="scene" data-scene="photos" hidden>
+      <h1>More of this in 2027</h1>
+      <div id="frames" class="frames"></div>
+      <p class="cue">Tap a lantern to open it</p>
+      <button type="button" class="btn next" data-next hidden></button>
+    </section>
+
+    <section class="scene" data-scene="chai" hidden>
+      <h1 id="chaiTitle">First chai of the year?</h1>
+      <button type="button" id="glasses" class="glasses" aria-label="Clink the two chai glasses">
+        <svg viewBox="0 0 300 220" aria-hidden="true">
+          <defs>
+            <g id="glass">
+              <path d="M8 20h74l-9 104q-1 10-11 10H28q-10 0-11-10z" fill="#dfeaff" fill-opacity=".22" stroke="#eaf1ff" stroke-width="3"/>
+              <path d="M12 44h66l-7 78q-1 7-8 7H27q-7 0-8-7z" fill="#c9793a"/>
+              <ellipse cx="45" cy="44" rx="33" ry="5" fill="#e6a468"/>
+              <path d="M28 56l4 66M45 56v68M62 56l-4 66" stroke="#fff" stroke-opacity=".28" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </defs>
+          <g class="steam" fill="none" stroke="#fff3da" stroke-width="4" stroke-linecap="round" stroke-opacity=".5">
+            <path d="M66 62q-10-12 0-24t0-24"/><path d="M88 62q10-12 0-24t0-24"/>
+            <path d="M212 62q-10-12 0-24t0-24"/><path d="M234 62q10-12 0-24t0-24"/>
+          </g>
+          <g class="glass-l"><use href="#glass" x="32" y="66"/></g>
+          <g class="glass-r"><use href="#glass" x="178" y="66"/></g>
+        </svg>
+      </button>
+      <p class="cue">Tap the glasses to clink</p>
+      <div id="closing" class="closing" hidden>
+        <p id="closingNote"></p>
+        <p id="closingFrom" class="from"></p>
+        <div class="btn-pair">
+          <button type="button" class="btn quiet" id="replayBtn">Play it again</button>
+          <a class="btn quiet" id="makeOne" href="./">Make one for a friend</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="viewer"><img id="viewerImg" alt=""><button type="button" class="btn quiet" id="viewerClose">Close photo</button></dialog>
+
+  <noscript><p class="notice">Please turn on JavaScript to open your lantern.</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
